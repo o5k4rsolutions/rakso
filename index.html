@@ -25,7 +25,16 @@ header .w{display:flex;justify-content:space-between;align-items:center;height:7
 nav{display:flex;gap:30px}
 nav a{color:var(--dk);text-decoration:none;text-transform:uppercase;font-size:.8rem;padding:8px 4px;border-bottom:3px solid transparent;transition:border-color .3s}
 nav a:hover,nav a.on{border-color:var(--br)}
-#m{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer}
+#m{display:none;position:relative;width:34px;height:28px;background:none;border:0;cursor:pointer}
+#m i{position:absolute;left:2px;width:30px;height:4px;border-radius:4px;background:var(--br);transition:transform .3s,opacity .3s}
+#m i:nth-child(1){top:3px}
+#m i:nth-child(2){top:12px}
+#m i:nth-child(3){top:21px}
+#m[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+#m[aria-expanded=true] i:nth-child(2){opacity:0}
+#m[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.art{position:relative;isolation:isolate;width:min(100%,400px);margin:auto}
+.art::before{content:'';position:absolute;z-index:-1;inset:12% 2% 0;background:#9a4313;border-radius:48% 8% 14% 6%/56% 10% 14% 8%}
 .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:40px 0;text-align:center}
 .split img{margin:auto;max-height:460px}
 .btn{display:inline-block;background:var(--br);color:#fff;border:0;border-radius:40px;padding:14px 30px;font-size:1rem;text-decoration:none;cursor:pointer;margin-top:12px;transition:transform .25s,background .25s}
@@ -57,6 +66,10 @@ main img[src*=files]{translate:0 var(--py,0px)}
 .orb b{font-size:7rem;animation:q 3s ease-in-out infinite}
 @keyframes f{50%{transform:translateY(-14px)}}
 @keyframes q{50%{transform:rotate(12deg) scale(1.1)}}
+.orb::after{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:50%;box-shadow:-140px -40px #1c0d08,-128px 55px 0 2px #5c280b,-90px -115px 0 -1px #1c0d08,105px -105px 0 3px #1c0d08,142px -20px #5c280b,125px 80px 0 1px #1c0d08,60px 132px 0 -1px #5c280b,-55px 128px 0 3px #1c0d08,152px 35px 0 -2px #1c0d08}
+.count::before,.count::after{content:'';position:absolute;border-radius:50%;background:#fff}
+.count::before{width:14px;height:14px;top:18px;right:14%}
+.count::after{width:9px;height:9px;bottom:26px;left:47%}
 .count{background:var(--dk);color:#fff;margin-top:110px;position:relative}
 .count .split{padding:0;gap:10px}
 .count img{margin:-100px auto 0;align-self:end}
@@ -74,10 +87,10 @@ main img[src*=files]{translate:0 var(--py,0px)}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="/"><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.svg" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"></a><button id="m" aria-label="Menu" aria-expanded="false">☰</button><nav><a href="/" class=on>O mnie</a><a href="/portfolio">Portfolio</a><a href="/kontakt">Kontakt</a></nav></div></header>
+<header><div class="w"><a href="/"><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.svg" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"></a><button id="m" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><nav><a href="/" class=on>O mnie</a><a href="/portfolio">Portfolio</a><a href="/kontakt">Kontakt</a></nav></div></header>
 <main>
 <section class="w split">
-<img class="r l" src="https://rakso.pages.dev/files-content/RAKSO-komp.png" alt="RAKSO przy komputerze">
+<div class="art r l"><img src="https://rakso.pages.dev/files-content/RAKSO-komp.png" alt="RAKSO przy komputerze"></div>
 <div class="r"><h1>Tworzenie stron<br>to dla Ciebie</h1>
 <div class="orb"><span>Czarna<br>magia</span><b>?</b></div></div>
 </section>
