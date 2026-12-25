@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strony internetowe | RAKSO</title>
+<link rel="icon" type="image/svg+xml" href="https://rakso.pages.dev/themes/awatar_rakso.svg">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=League+Spartan:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--br:#8f4012;--br2:#5c280b;--dk:#2b2723;--cr:#f8e8c2;--y:#ffd93d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;color:var(--dk);background:#fff;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+img{max-width:100%;display:block}
+h1,h2,h3,.btn,footer{font-family:'League Spartan',sans-serif;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15}
+h2{font-size:clamp(1.5rem,3.5vw,2.3rem);line-height:1.25}
+p{line-height:1.7;margin:14px 0}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(100deg,#fff 35%,#ddd 70%,#fff);border-bottom:3px solid #56625c;transition:box-shadow .3s}
+header.s{box-shadow:0 6px 20px #0003}
+.w{width:min(1000px,100% - 40px);margin:auto}
+header .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+nav{display:flex;gap:30px}
+nav a{color:var(--dk);text-decoration:none;text-transform:uppercase;font-size:.8rem;padding:8px 4px;border-bottom:3px solid transparent;transition:border-color .3s}
+nav a:hover,nav a.on{border-color:var(--br)}
+#m{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:40px 0;text-align:center}
+.split img{margin:auto;max-height:460px}
+.btn{display:inline-block;background:var(--br);color:#fff;border:0;border-radius:40px;padding:14px 30px;font-size:1rem;text-decoration:none;cursor:pointer;margin-top:12px;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:var(--br2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.band{background:linear-gradient(#8f4012,#5c280b);color:#fff;text-align:center;padding:34px 0}
+footer{background:var(--cr);padding:18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:.85rem;font-weight:700}
+footer img{width:90px}
+.js .r{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .r.l{transform:translateX(-80px)}
+.js .r.p{transform:scale(.6)}
+.js .r.v{opacity:1;transform:none}
+@media(max-width:700px){
+#m{display:block}
+nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:center;gap:8px;padding:14px;box-shadow:0 10px 20px #0002}
+nav.o{display:flex}
+.split{grid-template-columns:1fr}
+}
+.js .r{transition-duration:1s}
+.js .r.l{transform:translateX(-140px) rotate(-6deg)}
+.js .r.p{transform:scale(.3)}
+.js .r:not(.l):not(.p){transform:translateY(90px)}
+.js .r.v,.js .r.v:not(.l):not(.p){transform:none}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--y);transform-origin:0 0;transform:scaleX(0);z-index:10}
+main img[src*=files]{translate:0 var(--py,0px)}
+.count img[src*=files]{translate:var(--px,0px) 0}
+
+.orb{position:relative;width:240px;height:240px;margin:30px auto;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 65% 75%,#7a3510,#1c0d08 45%,#000);box-shadow:0 0 30px 14px #1c0d08aa;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font:700 1.3rem 'League Spartan';text-transform:uppercase;text-align:left;animation:f 5s ease-in-out infinite}
+.orb b{font-size:7rem;animation:q 3s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-14px)}}
+@keyframes q{50%{transform:rotate(12deg) scale(1.1)}}
+.count{background:var(--dk);color:#fff;margin-top:110px;position:relative}
+.count .split{padding:0;gap:10px}
+.count img{margin:-100px auto 0;align-self:end}
+.count h2{font-size:clamp(2rem,5vw,3.2rem);padding:40px 0;position:relative}
+.count em{display:inline-block;font:normal clamp(5rem,13vw,8.5rem)/1 'Caveat Brush';border-bottom:5px solid var(--y);border-radius:50%;padding:0 20px 6px;transform:rotate(-4deg)}
+.count h2::before,.count h2::after{content:'✦';position:absolute;animation:t 2s ease-in-out infinite}
+.count h2::before{top:10px;right:5%}
+.count h2::after{bottom:20px;left:2%;animation-delay:1s}
+@keyframes t{50%{opacity:.2;transform:scale(.5) rotate(45deg)}}
+.tech{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:60px;padding:40px 0;border-bottom:1px solid #ddd;text-align:center;font-weight:600}
+.tech li{min-width:100px}
+.tech img{margin:0 auto 10px;animation:b 3s ease-in-out infinite}
+@keyframes b{50%{translate:0 -10px}}
+.about{text-align:center;padding:60px 0;max-width:620px}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="/"><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.svg" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"></a><button id="m" aria-label="Menu" aria-expanded="false">☰</button><nav><a href="/" class=on>O mnie</a><a href="/portfolio">Portfolio</a><a href="/kontakt">Kontakt</a></nav></div></header>
+<main>
+<section class="w split">
+<img class="r l" src="https://rakso.pages.dev/files-content/RAKSO-komp.png" alt="RAKSO przy komputerze">
+<div class="r"><h1>Tworzenie stron<br>to dla Ciebie</h1>
+<div class="orb"><span>Czarna<br>magia</span><b>?</b></div></div>
+</section>
+<section class="count"><div class="w split">
+<img class="r" src="https://rakso.pages.dev/files-content/Rakso-natak.png" alt="RAKSO pokazuje kciuk w górę">
+<h2 class="r p">Możesz na mnie<br><em>liczyć</em></h2>
+</div></section>
+<div class="band"><h2 class="r w">W projektach korzystam<br>z poniższych technologii:</h2></div>
+<ul class="tech w"><li class="r p" style="transition-delay:0.0s"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="" width="56" height="56" style="animation-delay:0.0s">WordPress</li><li class="r p" style="transition-delay:0.1s"><img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="" width="56" height="56" style="animation-delay:0.3s">Cloudflare</li><li class="r p" style="transition-delay:0.2s"><img src="https://cdn.simpleicons.org/github/181717" alt="" width="56" height="56" style="animation-delay:0.6s">GitHub</li><li class="r p" style="transition-delay:0.30000000000000004s"><img src="https://cdn.simpleicons.org/vercel/000000" alt="" width="56" height="56" style="animation-delay:0.8999999999999999s">Vercel</li><li class="r p" style="transition-delay:0.4s"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="" width="56" height="56" style="animation-delay:1.2s">HTML</li><li class="r p" style="transition-delay:0.5s"><img src="https://cdn.simpleicons.org/css/663399" alt="" width="56" height="56" style="animation-delay:1.5s">CSS</li><li class="r p" style="transition-delay:0.6000000000000001s"><img src="https://cdn.simpleicons.org/javascript/E0B800" alt="" width="56" height="56" style="animation-delay:1.7999999999999998s">JavaScript</li></ul>
+
+</main>
+<footer><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.svg" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"><span><span id="y">2026</span> All rights reserved</span></footer>
+<script>
+const n=document.querySelector('nav'),m=document.getElementById('m'),h=document.querySelector('header');
+m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('o'));
+addEventListener('scroll',()=>h.classList.toggle('s',scrollY>10),{passive:true});
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.intersectionRatio>=.15)x.target.classList.add('v');else if(!x.isIntersecting)x.target.classList.remove('v')}),{threshold:[0,.15]});
+setTimeout(()=>document.querySelectorAll('.r').forEach(x=>o.observe(x)),150);
+const bar=document.body.appendChild(document.createElement('div'));
+bar.id='bar';
+const move=()=>{
+bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+document.querySelectorAll('main img[src*=files]').forEach(i=>{
+const b=i.parentElement.getBoundingClientRect(),d=(b.top+b.height/2-innerHeight/2)/innerHeight;
+i.style.setProperty('--py',d*60+'px');
+i.style.setProperty('--px',d*-80+'px');
+});
+};
+addEventListener('scroll',move,{passive:true});
+addEventListener('resize',move);
+move();
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
