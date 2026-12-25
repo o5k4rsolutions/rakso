@@ -43,9 +43,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3
 .band{background:linear-gradient(#8f4012,#5c280b);color:#fff;text-align:center;padding:34px 0}
 footer{background:var(--cr);padding:18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:.85rem;font-weight:700}
 footer img{width:90px}
-.js .r{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .r.l{transform:translateX(-80px)}
-.js .r.p{transform:scale(.6)}
+.js .r{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .js .r.v{opacity:1;transform:none}
 @media(max-width:700px){
 #m{display:block}
@@ -53,14 +51,7 @@ nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-
 nav.o{display:flex}
 .split{grid-template-columns:1fr}
 }
-.js .r{transition-duration:1s}
-.js .r.l{transform:translateX(-140px) rotate(-6deg)}
-.js .r.p{transform:scale(.3)}
-.js .r:not(.l):not(.p){transform:translateY(90px)}
-.js .r.v,.js .r.v:not(.l):not(.p){transform:none}
-#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--y);transform-origin:0 0;transform:scaleX(0);z-index:10}
-main img[src*=files]{translate:0 var(--py,0px)}
-.count img[src*=files]{translate:var(--px,0px) 0}
+
 
 .soon{text-align:center;padding:60px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:40px 0}
@@ -82,21 +73,8 @@ main img[src*=files]{translate:0 var(--py,0px)}
 const n=document.querySelector('nav'),m=document.getElementById('m'),h=document.querySelector('header');
 m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('o'));
 addEventListener('scroll',()=>h.classList.toggle('s',scrollY>10),{passive:true});
-const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.intersectionRatio>=.15)x.target.classList.add('v');else if(!x.isIntersecting)x.target.classList.remove('v')}),{threshold:[0,.15]});
-setTimeout(()=>document.querySelectorAll('.r').forEach(x=>o.observe(x)),150);
-const bar=document.body.appendChild(document.createElement('div'));
-bar.id='bar';
-const move=()=>{
-bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
-document.querySelectorAll('main img[src*=files]').forEach(i=>{
-const b=i.parentElement.getBoundingClientRect(),d=(b.top+b.height/2-innerHeight/2)/innerHeight;
-i.style.setProperty('--py',d*60+'px');
-i.style.setProperty('--px',d*-80+'px');
-});
-};
-addEventListener('scroll',move,{passive:true});
-addEventListener('resize',move);
-move();
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');o.unobserve(x.target)}}),{threshold:.15});
+setTimeout(()=>document.querySelectorAll('.r').forEach(x=>o.observe(x)),100);
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
