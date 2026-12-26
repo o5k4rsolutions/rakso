@@ -33,82 +33,59 @@ nav a:hover,nav a.on{border-color:var(--br)}
 #m[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
 #m[aria-expanded=true] i:nth-child(2){opacity:0}
 #m[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
-.art{position:relative;isolation:isolate;width:min(100%,400px);margin:auto}
-.art::before{content:'';position:absolute;z-index:-1;inset:12% 2% 0;background:#9a4313;border-radius:48% 8% 14% 6%/56% 10% 14% 8%}
-.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:40px 0;text-align:center}
-.split img{margin:auto;max-height:460px}
-.btn{display:inline-block;background:var(--br);color:#fff;border:0;border-radius:40px;padding:14px 30px;font-size:1rem;text-decoration:none;cursor:pointer;margin-top:12px;transition:transform .25s,background .25s}
-.btn:hover{transform:translateY(-3px);background:var(--br2)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .band{background:linear-gradient(#8f4012,#5c280b);color:#fff;text-align:center;padding:34px 0}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;padding:48px 0}
+.card{background:#fff;border:2px solid var(--cr);border-radius:20px;overflow:hidden;box-shadow:0 12px 28px #0001;transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 36px #0002;border-color:var(--br)}
+.card-media{position:relative;aspect-ratio:16/10;background:var(--dk);overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.card:hover .card-media img{transform:scale(1.04)}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-tag{align-self:flex-start;background:var(--cr);color:var(--br2);font-family:'League Spartan',sans-serif;font-size:.75rem;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+.card h2{font-size:1.35rem;color:var(--dk)}
+.card p{margin:0;color:#554e48;font-size:.95rem}
+.btn{display:inline-block;background:var(--br);color:#fff;border:0;border-radius:40px;padding:12px 24px;font-size:.9rem;text-decoration:none;cursor:pointer;margin-top:auto;align-self:flex-start;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:var(--br2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 footer{background:var(--cr);padding:18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:.85rem;font-weight:700}
 footer img{width:90px}
-.js .r{will-change:transform,opacity}
-.in{animation:in 1.2s cubic-bezier(.16,1,.3,1) both}
-@keyframes in{from{opacity:0;transform:translateY(50px) scale(.94);filter:blur(10px)}}
+.dog{height:80px;overflow:hidden;flex:none}
+.track{width:calc(100% - 100px);height:80px;animation:walk 24s linear infinite;will-change:transform}
+.pup{position:relative;width:100px;height:80px;animation:turn 24s steps(1) infinite}
+.pup img{position:absolute;bottom:0;width:100px;height:80px;object-fit:contain;object-position:bottom;animation:step .5s steps(1) infinite}
+.pup img+img{animation-delay:-.25s}
+@keyframes walk{50%{transform:translateX(100%)}}
+@keyframes turn{50%{transform:scaleX(-1)}}
+@keyframes step{50%{opacity:0}}
 @media(max-width:700px){
 #m{display:block}
 nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:center;gap:8px;padding:14px;box-shadow:0 10px 20px #0002}
 nav.o{display:flex}
-.split{grid-template-columns:1fr}
 }
-
-
-.soon{text-align:center;padding:60px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:40px 0}
-.grid div{height:190px;border:3px dashed var(--br);border-radius:18px;background:var(--cr);display:grid;place-items:center;font:700 5rem 'League Spartan';color:var(--br)}
-.grid div:nth-child(2){transition-delay:.15s}
-.grid div:nth-child(3){transition-delay:.3s}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="/"><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.png" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"></a><button id="m" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><nav><a href="/">O mnie</a><a href="/portfolio" class=on>Portfolio</a><a href="/kontakt">Kontakt</a></nav></div></header>
+<header><div class="w"><a href="/"><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.svg" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"></a><button id="m" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><nav><a href="/">O mnie</a><a href="/portfolio" class=on>Portfolio</a><a href="/kontakt">Kontakt</a></nav></div></header>
 <main>
-<div class="band"><h1>Portfolio</h1></div>
-<section class="w soon"><h2 class="r">Pierwsze projekty pojawią się wkrótce</h2>
-<p class="r">Na razie miejsca są puste. Masz pomysł na stronę? Może to ona trafi tu jako pierwsza.</p>
-<div class="grid"><div class="r p">?</div><div class="r p">?</div><div class="r p">?</div></div>
-<a class="btn r" href="/kontakt">Opowiedz o pomyśle</a></section></main>
-<footer><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.png" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"><span><span id="y">2026</span> All rights reserved</span></footer>
+<div class="band"><h1>Portfolio</h1><p>Wybrane realizacje i projekty</p></div>
+<section class="w portfolio-grid">
+<article class="card">
+<div class="card-media"><img src="https://rakso.pages.dev/files-content/IMG_0391.jpeg" alt="Dziennik elektroniczny Minerva" loading="lazy" decoding="async"></div>
+<div class="card-body">
+<span class="card-tag">Projekt webowy</span>
+<h2>Dziennik elektroniczny Minerva</h2>
+<p>Nowoczesny interfejs i system wspierający codzienną pracę uczniów, nauczycieli oraz administracji.</p>
+<a class="btn" href="/kontakt">Zapytaj o projekt</a>
+</div>
+</article>
+</section>
+</main>
+<div class="dog" aria-hidden="true"><div class="track"><div class="pup"><img src="https://rakso.pages.dev/files-content/idziepies1.png" alt=""><img src="https://rakso.pages.dev/files-content/Idziepies2.png" alt=""></div></div></div>
+<footer><img src="https://rakso.pages.dev/themes/logo_rakso_szerokie.svg" onerror="this.onerror=null;this.src='https://rakso.pages.dev/themes/logo_rakso_szerokie.png'" alt="RAKSO" width="130"><span><span id="y">2026</span> All rights reserved</span></footer>
 <script>
 const n=document.querySelector('nav'),m=document.getElementById('m'),h=document.querySelector('header');
 m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('o'));
 addEventListener('scroll',()=>h.classList.toggle('s',scrollY>10),{passive:true});
-const c=v=>Math.min(1,Math.max(0,v));
-const top_=e=>{let t=0;for(;e;e=e.offsetParent)t+=e.offsetTop;return t};
-const items=[...document.querySelectorAll('.r')].map(e=>{const first=top_(e)<innerHeight*.9;if(first)e.classList.add('in');return{e,first,v:0}}).filter(i=>!i.first);
-const words=document.querySelector('.words');
-if(words)words.innerHTML=words.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');
-const hero=document.querySelector('.hero'),count=document.querySelector('.count'),say=document.querySelector('.say');
-let y=scrollY;
-const frame=()=>{
-y+=(scrollY-y)*.12;
-const H=innerHeight,max=document.documentElement.scrollHeight-H;
-items.forEach(i=>{
-const t=top_(i.e),a=t-H,b=Math.min(t-H*.55,max),p=b>a?c((y-a)/(b-a)):1,q=1-Math.pow(1-p,3);
-i.e.style.opacity=q;
-i.e.style.transform=`translateY(${(1-q)*90}px) scale(${.85+q*.15})`;
-i.e.style.filter=q<.99?`blur(${(1-q)*10}px)`:'none';
-});
-if(hero){
-const p=c(y/(hero.offsetHeight*.9)),art=hero.querySelector('.art');
-art.style.translate=`0 ${p*110}px`;
-art.style.scale=1-p*.15;
-art.style.opacity=1-p*.7;
-hero.querySelector('.orb').style.setProperty('--z',1+p*.3);
-}
-if(say){
-const s=c((y-top_(say)+H*.5)/(say.offsetHeight-H*.7)),all=words.children;
-[...all].forEach((w,n)=>w.style.opacity=.12+.88*c(s*all.length-n));
-}
-if(count){
-const p=c((y-top_(count)+H)/(H*.7));
-count.style.marginInline=(1-p)*7+'%';
-count.style.borderRadius=(1-p)*48+'px';
-}
-requestAnimationFrame(frame);
-};
-frame();
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
