@@ -60,8 +60,6 @@ nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-
 nav.o{display:flex}
 .split{grid-template-columns:1fr}
 }
-
-
 form{text-align:left;display:grid;gap:14px}
 label{font-weight:600;font-size:.9rem}
 input,textarea{display:block;width:100%;margin-top:5px;padding:12px;border:2px solid #ddd;border-radius:10px;font:inherit;transition:border-color .3s}
@@ -73,7 +71,7 @@ input:focus,textarea:focus{border-color:var(--br);outline:none}
 <main>
 <div class="band"><h1>Kontakt</h1><p>Napisz, czego potrzebujesz: strony, serwera Discord czy bota</p><p><a style="color:#fff" href="mailto:kontakt.raksowd@rakso.int.pl">kontakt.raksowd@rakso.int.pl</a></p></div>
 <section class="w split">
-<div class="art r l"><img src="https://rakso.pages.dev/files-content/RAKSO-kontakt.png" alt="RAKSO zaprasza do kontaktu"></div>
+<div class="art r l"><picture><source media="(max-width:700px)" srcset="https://rakso.pages.dev/files-content/IMG_7079_preview_rev_1.png"><img src="https://rakso.pages.dev/files-content/RAKSO-kontakt.png" alt="RAKSO zaprasza do kontaktu"></picture></div>
 <form class="r" id="f">
 <label>Imię<input name="imie" required autocomplete="name"></label>
 <label>Twój e-mail<input type="email" name="email" required autocomplete="email"></label>
